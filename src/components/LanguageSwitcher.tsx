@@ -1,22 +1,21 @@
 
 'use client'
 
-import { usePathname, useRouter } from 'next/navigation'
-import { useLocale } from 'next-intl'
+import { useRouter } from 'next/router'
+import { useTranslation } from 'next-i18next'
 
 export function LanguageSwitcher() {
   const router = useRouter()
-  const pathname = usePathname()
-  const locale = useLocale()
+  const { i18n } = useTranslation()
 
   const switchLang = () => {
-    const newLocale = locale === 'en' ? 'es' : 'en'
-    router.push(`/${newLocale}${pathname}`)
+    const newLocale = i18n.language === 'en' ? 'es' : 'en'
+    router.push(router.pathname, router.asPath, { locale: newLocale })
   }
 
   return (
     <button onClick={switchLang} className="absolute top-6 right-6 text-sm font-medium bg-white/10 backdrop-blur px-3 py-1 rounded text-white hover:bg-white/20 transition">
-      {locale === 'en' ? 'ES' : 'EN'}
+      {i18n.language === 'en' ? 'ES' : 'EN'}
     </button>
   )
 }
